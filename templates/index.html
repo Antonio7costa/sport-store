@@ -118,24 +118,27 @@
 
 
 <body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
-    <!-- Faixa de frete grátis -->
-    <div class="bg-emerald-500 text-slate-950 text-[11px] sm:text-xs font-black uppercase tracking-wider text-center px-3 py-1.5">
-        Frete grátis para todo o Brasil
-    </div>
-
-    <!-- Header Esportivo -->
-    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50 shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-3 group cursor-pointer">
-                <div class="bg-emerald-500 text-slate-950 p-2 rounded-xl font-black text-sm shadow-md shadow-emerald-500/20 group-hover:scale-105 transition flex items-center gap-1">
-                    {{ icone('shirt', 'w-4 h-4') }} FC  <!-- [ALTERADO 2] -->
-                </div>
-                <span class="text-xl sm:text-2xl font-black tracking-wider uppercase italic text-white group-hover:text-emerald-400 transition-colors">
-                    Sport <span class="text-emerald-400 group-hover:text-white transition-colors">Store</span>
-                </span>
-            </a>
+    <!-- Topo fixo: faixa + header -->
+    <div class="sticky top-0 z-50">
+        <div class="bg-emerald-500 text-slate-950 text-[11px] sm:text-xs font-black uppercase tracking-wider text-center px-3 py-1.5">
+            <span class="sm:hidden">Frete grátis para todo o Brasil</span>
+            <span class="hidden sm:inline">Frete grátis para todo o Brasil</span>
         </div>
-    </header>
+
+        <!-- Header Esportivo -->
+        <header class="bg-slate-900 border-b border-slate-800 shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+                <a href="/" class="flex items-center gap-3 group cursor-pointer">
+                    <div class="bg-emerald-500 text-slate-950 p-2 rounded-xl font-black text-sm shadow-md shadow-emerald-500/20 group-hover:scale-105 transition flex items-center gap-1">
+                        {{ icone('shirt', 'w-4 h-4') }} FC
+                    </div>
+                    <span class="text-xl sm:text-2xl font-black tracking-wider uppercase italic text-white group-hover:text-emerald-400 transition-colors">
+                        Sport <span class="text-emerald-400 group-hover:text-white transition-colors">Store</span>
+                    </span>
+                </a>
+            </div>
+        </header>
+    </div>
 
     <!-- Conteúdo Principal Compacto -->
     <main class="w-full max-w-7xl mx-auto px-2 sm:px-4 py-4 md:py-6 flex-1 flex flex-col gap-4">
@@ -146,32 +149,44 @@
         </div>
 
         {% if not categoria_atual %}
-        <!-- Mural da home -->
-        <section class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div class="md:col-span-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 sm:p-7 flex items-center justify-between gap-3">
-                <div class="flex flex-col gap-2">
-                    <span class="text-[10px] sm:text-xs font-black uppercase tracking-widest text-emerald-400">Camisas tailandesas 1:1</span>
-                    <h1 class="text-2xl sm:text-4xl font-black uppercase italic leading-tight text-white">
-                        Frete grátis <span class="text-emerald-400">para todo o Brasil</span>
+        <!-- Mural da home: BLACK FRIDAY -->
+        <section class="grid grid-cols-1 gap-2 sm:gap-3">
+            <div class="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-slate-900 via-slate-950 to-emerald-950 p-3 sm:p-8 md:p-10 grid grid-cols-1 md:grid-cols-2 items-center gap-2 md:gap-10 text-center">
+
+                <div class="flex flex-col items-center gap-0.5 sm:gap-2">
+                    <h1 class="font-black uppercase italic leading-[0.85] tracking-tighter">
+                        <span class="text-3xl sm:text-7xl sm:block text-white">Black</span>
+                        <span class="text-3xl sm:text-7xl sm:block text-emerald-400">Friday</span>
                     </h1>
-                    <p class="hidden sm:block text-sm text-slate-300">PIX com desconto ou 4x sem juros.</p>
+                    <p class="text-[10px] sm:text-lg font-black uppercase tracking-[0.25em] text-slate-200">Mês de novembro</p>
                 </div>
-                <a href="https://wa.me/5532984543471?text={{ 'Olá! Vim pelo site e quero saber sobre as camisas.'|urlencode }}"
-                   target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"
-                   class="shrink-0 bg-emerald-500 hover:bg-emerald-400 text-slate-950 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center transition">
-                    {{ icone('whatsapp', 'w-6 h-6 sm:w-7 sm:h-7') }}
-                </a>
+
+                <div class="flex flex-col items-center gap-1 sm:gap-3 md:border-l md:border-emerald-500/20 md:pl-10">
+                    <p class="text-lg sm:text-3xl lg:text-4xl font-black uppercase italic text-white leading-tight">
+                        Mais de <span class="text-emerald-400">20% off</span>
+                        <span class="text-[10px] sm:text-lg not-italic font-bold text-slate-300">em todo o site</span>
+                    </p>
+
+                    <p class="leading-tight">
+                        <span class="block text-2xl sm:text-5xl font-black uppercase italic text-emerald-400">Frete grátis</span>
+                        <span class="block mt-0.5 sm:mt-1 text-[10px] sm:text-sm font-bold uppercase tracking-wide text-slate-200">para todo o Brasil a partir de 2 peças</span>
+                    </p>
+
+                    <p class="text-[10px] sm:text-xs font-bold uppercase tracking-wide text-slate-300">Envio imediato</p>
+                </div>
             </div>
 
-            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:p-5 flex flex-col justify-center gap-1.5">
-                <span class="flex items-center gap-1.5 text-emerald-400 text-[10px] font-black uppercase tracking-widest">
-                    {{ icone('pin', 'w-3.5 h-3.5') }} São João del-Rei e região
+            <div class="rounded-2xl border border-slate-800 bg-slate-900 p-3 sm:p-5 flex flex-col items-center text-center gap-1">
+                <span class="flex items-center justify-center gap-1.5 text-emerald-400 text-[10px] sm:text-xs font-black uppercase tracking-widest">
+                    {{ icone('pin', 'w-3.5 h-3.5') }} Receba amanhã
                 </span>
-                <p class="text-sm font-bold text-white">Envio em até 24h úteis</p>
-                <p class="text-xs text-slate-400">Retirada ou entrega combinada pelo WhatsApp.</p>
+                <p class="text-[11px] sm:text-sm text-slate-400 leading-snug max-w-2xl">
+                    São João del-Rei, Prados, Dores de Campos, Coronel Xavier Chaves, Resende Costa, Lagoa Dourada, Barroso e região.
+                </p>
+                <p class="hidden sm:block text-xs text-slate-500">Retirada ou entrega combinada pelo WhatsApp.</p>
             </div>
         </section>
-
+        
         {% if secoes %}
         <!-- Atalhos com os títulos das categorias -->
         <nav class="flex gap-2 overflow-x-auto scrollbar-none pb-1" aria-label="Categorias">
@@ -202,7 +217,7 @@
         {% for secao in secoes %}
         {% set secao_idx = loop.index %}
         {% set link_todos = url_for('ver_promocoes') if secao.nome == 'Promoções' else url_for('filtrar_categoria', nome_categoria=secao.nome) %}
-        <section id="secao-{{ secao.nome|replace(' ', '-') }}" class="flex flex-col gap-3 scroll-mt-20 {% if not loop.first %}pt-4 border-t border-slate-800/70{% endif %}">
+        <section id="secao-{{ secao.nome|replace(' ', '-') }}" class="flex flex-col gap-3 scroll-mt-28 {% if not loop.first %}pt-4 border-t border-slate-800/70{% endif %}">
             <div class="flex items-center justify-between px-1">
                 <h2 class="text-lg sm:text-xl font-black uppercase italic text-white">{{ secao.nome }}</h2>
                 <a href="{{ link_todos }}" class="text-emerald-400 hover:text-white text-xs font-bold uppercase tracking-wider transition shrink-0">Ver todos →</a>
