@@ -1,7 +1,8 @@
 """Páginas públicas da loja: home, detalhe da camisa, categorias e promoções."""
 from flask import Blueprint, render_template
 from sqlalchemy.orm import selectinload
-
+from sqlalchemy import text
+from extensions import db
 from models import Shirt
 from servicos.catalogo import (
     montar_secoes_home, montar_shirt_dict, consultar_catalogo, consultar_promocoes,
@@ -35,3 +36,14 @@ def ver_promocoes():
     shirts = consultar_promocoes(limite=None)
     shirts_list = [montar_shirt_dict(s) for s in shirts]
     return render_template('index.html', shirts=shirts_list, categoria_atual='Promoções')
+
+
+@bp.route('/healthz')
+def healthz():
+    """Verificação leve para o Render: só confirma que o app e o banco respondem."""
+    try:
+        db.session.execute(text('SELECT 1'))
+        return 'ok', 200
+    except Exception:
+        db.session.rollback()
+        return 'erro no banco', 503
